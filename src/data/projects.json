@@ -234,21 +234,26 @@
       "Visualized reservation stations, load/store buffers, register files, cache contents, and instruction queues, with configurable latencies and hardware capacities."
     ],
     "technologies": [
-      "Tomasulo Algorithm",
-      "MIPS",
+      "Java",
+      "JavaFX",
+      "MIPS64",
       "Dynamic Scheduling",
-      "Register Renaming",
-      "Cache",
+      "Cache Simulation",
       "Branch Prediction"
     ],
-    "image": "/media/projects/project-api.svg",
-    "media": {},
-    "github": "",
+    "image": "/media/projects/tomasulo-demo.webp",
+    "media": {
+      "type": "video",
+      "src": "/media/projects/tomasulo-demo.webm",
+      "poster": "/media/projects/tomasulo-demo.webp",
+      "alt": "Tomasulo simulator running a MIPS64 program"
+    },
+    "github": "https://github.com/elgebaly671/MIcro-project",
     "demo": "",
     "featured": false,
-    "date": "Nov 2026 - Present",
-    "status": "In Progress",
-    "mediaNote": "Project preview not yet available."
+    "date": "Nov 2026 - Dec 2026",
+    "status": "Completed",
+    "mediaNote": "Cycle-by-cycle walkthrough of scheduling, the cache, branch prediction, and in-order execution."
   },
   {
     "id": "rps-guardian",
@@ -283,41 +288,79 @@
   },
   {
     "id": "ninja-turtles-game",
-    "title": "Ninja Turtles - 2D Defense Game & 3D World Exploration",
+    "title": "Ninja Turtles – Shell Shock: Defend the Lair",
     "category": "University",
-    "description": "A Computer Graphics project combining a Ninja Turtles-themed 2D tower defense game with interactive 3D world exploration using C++, OpenGL 3.3, GLSL, and GLM.",
+    "description": "A Ninja Turtles side-view tower defense game built for Computer Graphics (DMET 502 Project 1). Deploy turtles across lanes to defend the lair against waves of enemies.",
     "details": [
-      "Implemented lane-based combat with AABB collision detection, melee and projectile attacks, defensive shields, and progressively challenging enemy waves.",
-      "Built two explorable 3D environments with imported textured models, model transformations, and custom vertex and fragment shaders using directional, point, and spotlight lighting.",
-      "Implemented first-person and third-person cameras, top/front/side views, frame-rate-independent movement, and object interactions triggered by proximity and viewing angle.",
-      "Created keyframe-based cutscenes and coordinated horror effects combining camera movement, dynamic lighting, and object animation."
+      "Built lane selection, turtle placement, a pizza-based economy, and progressively harder enemy waves.",
+      "Implemented AABB collision detection, melee and projectile attacks, jumping, ducking, and defensive shields.",
+      "Created an animated intro cutscene, combat animations, a HUD, and sound effects using a C++17 and OpenGL 3.3 rendering stack."
     ],
     "technologies": [
-      "C++",
+      "C++17",
       "OpenGL 3.3",
       "GLSL",
       "GLM",
-      "AABB Collision Detection"
+      "GLFW"
     ],
-    "image": "/media/projects/project-api.svg",
-    "media": {},
+    "image": "/media/projects/shell-shock-demo.webp",
+    "media": {
+      "type": "video",
+      "src": "/media/projects/shell-shock-demo.webm",
+      "poster": "/media/projects/shell-shock-demo.webp",
+      "alt": "Shell Shock tower defense gameplay"
+    },
     "github": "https://github.com/YoussefAdly14/Ninja-Turtles-Game",
     "demo": "",
     "featured": false,
-    "date": "Oct 2026 - Present",
-    "status": "In Progress",
-    "mediaNote": "Project preview not yet available."
+    "date": "Oct 2026 - Nov 2026",
+    "status": "Completed",
+    "mediaNote": "The intro cutscene, lane selection, defender placement, and enemy waves."
+  },
+  {
+    "id": "ninja-turtles-horror",
+    "title": "Ninja Turtles: 3D World Navigation & Horror",
+    "category": "University",
+    "description": "A standalone Computer Graphics project (DMET 502 Project 2) that follows Leonardo through two explorable 3D rooms with interactive props and a toggleable horror mode.",
+    "details": [
+      "Built two scenes with imported textured models, model transformations, and directional, point, and spot lighting.",
+      "Implemented time-based navigation, first- and third-person cameras, and top, front, and side views.",
+      "Used distance and viewing angle to trigger prop animations and camera close-ups, then restored the normal view.",
+      "Coordinated haunted prop animations, lighting changes, moving cameras, and sound for the horror sequences."
+    ],
+    "technologies": [
+      "C++17",
+      "OpenGL 3.3",
+      "GLSL",
+      "GLM",
+      "Assimp",
+      "Dear ImGui"
+    ],
+    "image": "/media/projects/ninja-horror-demo.webp",
+    "media": {
+      "type": "video",
+      "src": "/media/projects/ninja-horror-demo.webm",
+      "poster": "/media/projects/ninja-horror-demo.webp",
+      "alt": "Ninja Turtles 3D horror exploration gameplay"
+    },
+    "github": "https://github.com/zay-1-0/ninja-turtles-horror",
+    "demo": "",
+    "featured": false,
+    "date": "Nov 2026 - Dec 2026",
+    "status": "Completed",
+    "mediaNote": "A walkthrough of both rooms, camera views, and the horror effects."
   },
   {
     "id": "university-schedule-management-system",
     "title": "University Schedule Management System",
     "category": "University",
-    "description": "Collaborating in a ten-member team on a full-stack MERN academic scheduling and advising platform for Advanced Computer Lab.",
+    "description": "GUC Compass is a full-stack academic scheduling and advising platform built by a ten-member Advanced Computer Lab team.",
     "details": [
-      "Developing dedicated dashboards for four user roles with JWT authentication and backend role-based access control.",
-      "Implementing course offerings, timetable templates, enrollment, and student assignments with room/instructor conflict detection and seat-capacity validation.",
-      "Using MongoDB transactions and conditional atomic updates to keep schedules and seat allocations consistent during concurrent requests.",
-      "Developing schedule swaps, extra credit-hour approvals, eligibility checks, course pricing, and academic-history access with PDF transcripts and CSV activity exports."
+      "Built separate dashboards for administrators, coordinators, advisors, and students with JWT authentication and server-side role checks.",
+      "Managed course offerings, timetable templates, enrollment, schedule swaps, and academic history. Validated room and instructor conflicts, prerequisites, and seat capacity.",
+      "Used MongoDB transactions and conditional atomic updates to keep seat assignments and financial records consistent when requests overlap.",
+      "Implemented approval workflows for extra credit hours, course pricing and settlement, PDF transcripts, and CSV activity exports.",
+      "Implemented and pitched five Milestone 3 additions: QR check-in and live queues for advising appointments, ranked bachelor topic assignment, WhatsApp assistance and reminders, automatic schedule and template generation, and summer course registration with deposits."
     ],
     "technologies": [
       "MongoDB",
@@ -327,14 +370,19 @@
       "JWT",
       "Role-Based Access Control"
     ],
-    "image": "/media/projects/project-api.svg",
-    "media": {},
+    "image": "/media/projects/guc-compass-demo.webp",
+    "media": {
+      "type": "video",
+      "src": "/media/projects/guc-compass-demo.webm",
+      "poster": "/media/projects/guc-compass-demo.webp",
+      "alt": "GUC Compass scheduling dashboard walkthrough"
+    },
     "github": "https://github.com/Advanced-Computer-Lab-2026/Acl-w-Shorb",
     "demo": "",
     "featured": false,
-    "date": "Sep 2026 - Present",
-    "status": "In Progress",
-    "mediaNote": "Project preview not yet available."
+    "date": "Sep 2026 - Dec 2026",
+    "status": "Completed",
+    "mediaNote": "A walkthrough of four role views and the five Milestone 3 additions, with narration about MongoDB and seat allocation."
   },
   {
     "id": "jackaroo-board-game",
