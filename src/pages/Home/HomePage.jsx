@@ -9,27 +9,13 @@ import RocketFlight from '../../components/effects/RocketFlight.jsx';
 import profilePhoto from '../../assets/images/youssef-adly-profile.jpeg';
 import home from '../../data/home.json';
 import profile from '../../data/profile.json';
-import projects from '../../data/projects.json';
+import { orderedProjects } from '../../data/orderedProjects.js';
 import internships from '../../data/internships.json';
 import activities from '../../data/activities.json';
 
-const PROJECT_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const latestProjects = orderedProjects.slice(0, 3);
 
-function getProjectDateValue(date = '') {
-  const latest = [...date.matchAll(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Spring|Summer|Fall|Winter)?\s*(\d{4})/gi)].at(-1);
-  if (!latest) return 0;
-
-  const monthName = latest[1]?.toLowerCase();
-  const seasonalMonths = { spring: 4, summer: 7, fall: 10, winter: 11 };
-  const month = monthName ? (seasonalMonths[monthName] ?? PROJECT_MONTHS.indexOf(monthName)) : 11;
-  return new Date(Number(latest[2]), month, 1).getTime();
-}
-
-const latestProjects = [...projects]
-  .sort((a, b) => getProjectDateValue(b.date) - getProjectDateValue(a.date))
-  .slice(0, 3);
-
-const projectCounts = projects.reduce(
+const projectCounts = orderedProjects.reduce(
   (counts, project) => {
     const key = project.category?.toLowerCase();
     if (key === 'personal') counts.personal += 1;

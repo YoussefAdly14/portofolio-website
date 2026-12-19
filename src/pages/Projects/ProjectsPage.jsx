@@ -3,52 +3,15 @@ import { useLocation } from 'react-router-dom';
 import { FaArrowLeft, FaArrowRight, FaArrowUpRightFromSquare, FaChevronDown, FaGithub, FaPlay } from 'react-icons/fa6';
 import SideRays from '../../backgrounds/SideRays.jsx';
 import BorderGlow from '../../components/ui/BorderGlow.jsx';
-import projects from '../../data/projects.json';
+import { orderedProjects } from '../../data/orderedProjects.js';
 
 const PAGE_SIZE = 5;
-
-const MONTH_INDEX = {
-  jan: 0,
-  feb: 1,
-  mar: 2,
-  apr: 3,
-  may: 4,
-  jun: 5,
-  jul: 6,
-  aug: 7,
-  sep: 8,
-  oct: 9,
-  nov: 10,
-  dec: 11,
-  spring: 4,
-  summer: 7,
-  fall: 10,
-  winter: 11,
-};
 
 function getInitialFilter(pathname) {
   if (pathname.endsWith('/personal')) return 'Personal';
   if (pathname.endsWith('/university')) return 'University';
   return 'All';
 }
-
-function getProjectDateValue(date = '') {
-  const matches = [...date.matchAll(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Spring|Summer|Fall|Winter)?\s*(\d{4})/gi)];
-  const latest = matches.at(-1);
-
-  if (!latest) return 0;
-
-  const month = latest[1] ? MONTH_INDEX[latest[1].toLowerCase()] : 11;
-  return new Date(Number(latest[2]), month, 1).getTime();
-}
-
-const orderedProjects = projects
-  .map((project, index) => ({ project, index }))
-  .sort((a, b) => {
-    const dateDelta = getProjectDateValue(b.project.date) - getProjectDateValue(a.project.date);
-    return dateDelta || a.index - b.index;
-  })
-  .map(({ project }) => project);
 
 function ProjectAccordion({ project, isOpen, onToggle }) {
   const media = project.media;
