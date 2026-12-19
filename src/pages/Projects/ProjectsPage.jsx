@@ -103,7 +103,7 @@ function ProjectAccordion({ project, isOpen, onToggle }) {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-lg border border-white/10 bg-black/40">
+              <div className="self-start overflow-hidden rounded-lg border border-white/10 bg-black/40">
                 <div className="relative aspect-video">
                   {media?.type === 'video' ? (
                     <video
