@@ -281,6 +281,7 @@
     "media": {
       "type": "video",
       "src": "/media/projects/rps-guardian/demo.mp4",
+      "poster": "/media/projects/rps-guardian/demo-poster.jpg",
       "alt": "Best-of-three match against the RPS Guardian robotic hand",
       "photos": [
         {
