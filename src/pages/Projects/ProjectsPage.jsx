@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FaArrowLeft, FaArrowRight, FaArrowUpRightFromSquare, FaChevronDown, FaGithub, FaPlay } from 'react-icons/fa6';
+import { FaArrowLeft, FaArrowRight, FaArrowUpRightFromSquare, FaChevronDown, FaChevronLeft, FaChevronRight, FaGithub, FaPlay } from 'react-icons/fa6';
 import SideRays from '../../backgrounds/SideRays.jsx';
 import BorderGlow from '../../components/ui/BorderGlow.jsx';
 import { orderedProjects } from '../../data/orderedProjects.js';
@@ -13,9 +13,112 @@ function getInitialFilter(pathname) {
   return 'All';
 }
 
-function ProjectAccordion({ project, isOpen, onToggle }) {
-  const media = project.media;
+function ProjectMedia({ project }) {
+  const [index, setIndex] = useState(0);
+  const touchStart = useRef(null);
+  const { media } = project;
+  const slideCount = 1 + (media?.photos?.length ?? 0);
+  const hasGallery = slideCount > 1;
+  const slide = index === 0 ? media : media.photos[index - 1];
 
+  function moveSlide(offset) {
+    setIndex(current => (current + offset + slideCount) % slideCount);
+  }
+
+  function startSwipe(event) {
+    touchStart.current = null;
+    if (event.touches.length !== 1) return;
+
+    const { clientX, clientY } = event.touches[0];
+    // Keep gestures on the native playback and seek controls available to the player.
+    if (slide?.type === 'video' && clientY > event.currentTarget.getBoundingClientRect().bottom - 56) return;
+    touchStart.current = { x: clientX, y: clientY };
+  }
+
+  function finishSwipe(event) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.touches.length > 0) return;
+
+    const { clientX, clientY } = event.changedTouches[0];
+    const dx = clientX - start.x;
+    const dy = clientY - start.y;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+      moveSlide(dx < 0 ? 1 : -1);
+    }
+  }
+
+  return (
+    <div className="self-start overflow-hidden rounded-lg border border-white/10 bg-black/40">
+      <div
+        className={`relative aspect-video ${hasGallery ? 'touch-pan-y' : ''}`}
+        onTouchStart={hasGallery ? startSwipe : undefined}
+        onTouchEnd={hasGallery ? finishSwipe : undefined}
+        onTouchCancel={() => { touchStart.current = null; }}
+      >
+        {slide?.type === 'video' ? (
+          <video
+            key={slide.src}
+            src={slide.src}
+            poster={slide.poster}
+            className={`h-full w-full ${hasGallery ? 'object-contain' : 'object-cover'}`}
+            controls
+            muted
+            playsInline
+            preload="metadata"
+            aria-label={slide.alt}
+          />
+        ) : slide?.src ? (
+          <img src={slide.src} alt={slide.alt || `${project.title} preview`} draggable={false} className={`h-full w-full ${hasGallery ? 'object-contain' : 'object-cover'}`} />
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(103,232,249,0.16),transparent_38%),linear-gradient(315deg,rgba(245,184,75,0.12),transparent_42%)]" />
+            <div className="absolute inset-x-0 top-0 h-px bg-white/25" />
+            <div className="absolute inset-0 grid place-items-center p-6 text-center">
+              <div className="space-y-3">
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white text-ink">
+                  <FaPlay aria-hidden="true" className="ml-0.5 text-sm" />
+                </span>
+                <div>
+                  <p className="font-semibold text-white">Project media slot</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">{project.mediaNote}</p>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+      {hasGallery && (
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 px-3 py-1.5" role="group" aria-label="Project media navigation">
+          <button
+            type="button"
+            aria-label="Previous project media"
+            onClick={() => moveSlide(-1)}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200"
+          >
+            <FaChevronLeft aria-hidden="true" className="text-xs" />
+          </button>
+          <p aria-live="polite" className="text-center text-xs font-medium text-slate-300">
+            {slide?.type === 'video' ? 'Video' : 'Photo'} &middot; {index + 1} of {slideCount}
+          </p>
+          <button
+            type="button"
+            aria-label="Next project media"
+            onClick={() => moveSlide(1)}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200"
+          >
+            <FaChevronRight aria-hidden="true" className="text-xs" />
+          </button>
+        </div>
+      )}
+      {project.mediaNote && (
+        <p className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-300">{project.mediaNote}</p>
+      )}
+    </div>
+  );
+}
+
+function ProjectAccordion({ project, isOpen, onToggle }) {
   return (
     <BorderGlow
       className="overflow-hidden"
@@ -103,54 +206,7 @@ function ProjectAccordion({ project, isOpen, onToggle }) {
                 </div>
               </div>
 
-              <div className="self-start overflow-hidden rounded-lg border border-white/10 bg-black/40">
-                <div className="relative aspect-video">
-                  {media?.type === 'video' ? (
-                    <video
-                      src={media.src}
-                      poster={media.poster}
-                      className="h-full w-full object-cover"
-                      controls
-                      muted
-                      playsInline
-                      preload="metadata"
-                      aria-label={media.alt}
-                    />
-                  ) : media?.src ? (
-                    <img src={media.src} alt={media.alt || `${project.title} preview`} className="h-full w-full object-cover" />
-                  ) : (
-                    <>
-                      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(103,232,249,0.16),transparent_38%),linear-gradient(315deg,rgba(245,184,75,0.12),transparent_42%)]" />
-                      <div className="absolute inset-x-0 top-0 h-px bg-white/25" />
-                      <div className="absolute inset-0 grid place-items-center p-6 text-center">
-                        <div className="space-y-3">
-                          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white text-ink">
-                            <FaPlay aria-hidden="true" className="ml-0.5 text-sm" />
-                          </span>
-                          <div>
-                            <p className="font-semibold text-white">Project media slot</p>
-                            <p className="mt-1 text-sm leading-6 text-slate-300">{project.mediaNote}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </>
-                  )}
-                </div>
-                {media?.photos?.length > 0 && (
-                  <ul className="grid grid-cols-3 gap-2 border-t border-white/10 p-3" aria-label="Project photos">
-                    {media.photos.map(photo => (
-                      <li key={photo.src}>
-                        <a href={photo.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded bg-white/[0.04]">
-                          <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-square w-full object-contain" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {project.mediaNote && (
-                  <p className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-300">{project.mediaNote}</p>
-                )}
-              </div>
+              <ProjectMedia project={project} />
             </div>
           </div>
         )}
