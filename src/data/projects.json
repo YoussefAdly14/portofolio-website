@@ -259,12 +259,12 @@
     "id": "rps-guardian",
     "title": "RPS Guardian - Vision-Based Robotic Hand",
     "category": "University",
-    "description": "Developing an ARM-based robotic hand that plays Rock-Paper-Scissors through camera-based gesture recognition and servo-controlled fingers for Embedded Systems Architecture (CSEN 701).",
+    "description": "Built an ARM-based robotic hand that plays Rock-Paper-Scissors through camera-based gesture recognition and servo-controlled fingers for Embedded Systems Architecture (CSEN 701).",
     "details": [
-      "Developing C/C++ firmware using the Raspberry Pi Pico SDK and modular drivers for an analog force sensor through ADC, a keypad and limit switches through GPIO, and a DC reward-drawer motor through an H-bridge.",
-      "Integrating C++ vision processing over USB serial, using timestamps and round IDs to synchronize gesture capture, robotic movement, and scoring while rejecting stale or duplicate results.",
-      "Designing dual-core processing with a synchronized bounded queue to separate communication handling from game timing and actuator control.",
-      "Completed modeling of six concurrent subsystems in MATLAB/Simulink Stateflow using hierarchical state machines and event broadcasting, including motion-stop handling, communication faults, and motor timeout recovery; firmware and hardware integration remain in progress."
+      "Developed C/C++ firmware using the Raspberry Pi Pico SDK and modular drivers for an analog force sensor through ADC, a keypad and limit switches through GPIO, and a DC reward-drawer motor through an H-bridge.",
+      "Integrated C++ vision processing over USB serial, using timestamps and round IDs to synchronize gesture capture, robotic movement, and scoring while rejecting stale or duplicate results.",
+      "Designed dual-core processing with a synchronized bounded queue to separate communication handling from game timing and actuator control.",
+      "Completed modeling of six concurrent subsystems in MATLAB/Simulink Stateflow using hierarchical state machines and event broadcasting, including motion-stop handling, communication faults, and motor timeout recovery."
     ],
     "technologies": [
       "C",
@@ -277,14 +277,32 @@
       "MATLAB/Simulink",
       "Stateflow"
     ],
-    "image": "/media/projects/project-api.svg",
-    "media": {},
+    "image": "/media/projects/rps-guardian/robotic-hand.jpg",
+    "media": {
+      "type": "video",
+      "src": "/media/projects/rps-guardian/demo.mp4",
+      "alt": "Best-of-three match against the RPS Guardian robotic hand",
+      "photos": [
+        {
+          "src": "/media/projects/rps-guardian/robotic-hand.jpg",
+          "alt": "Close-up of the robotic hand and controls"
+        },
+        {
+          "src": "/media/projects/rps-guardian/hardware-setup.jpg",
+          "alt": "Robotic hand, scoreboard laptop, and reward drawer"
+        },
+        {
+          "src": "/media/projects/rps-guardian/project-showcase.jpg",
+          "alt": "Youssef at the GUC project showcase"
+        }
+      ]
+    },
     "github": "",
     "demo": "",
     "featured": false,
-    "date": "Oct 2026 - Present",
-    "status": "In Progress",
-    "mediaNote": "Project preview not yet available."
+    "date": "Oct 2026 - Dec 2026",
+    "status": "Completed",
+    "mediaNote": "Best-of-three demo with synchronized camera views, gesture highlights, and the reward drawer opening after the player wins."
   },
   {
     "id": "ninja-turtles-game",

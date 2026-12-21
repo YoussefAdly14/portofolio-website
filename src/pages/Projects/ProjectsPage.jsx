@@ -136,6 +136,17 @@ function ProjectAccordion({ project, isOpen, onToggle }) {
                     </>
                   )}
                 </div>
+                {media?.photos?.length > 0 && (
+                  <ul className="grid grid-cols-3 gap-2 border-t border-white/10 p-3" aria-label="Project photos">
+                    {media.photos.map(photo => (
+                      <li key={photo.src}>
+                        <a href={photo.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded bg-white/[0.04]">
+                          <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-square w-full object-contain" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {project.mediaNote && (
                   <p className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-300">{project.mediaNote}</p>
                 )}
